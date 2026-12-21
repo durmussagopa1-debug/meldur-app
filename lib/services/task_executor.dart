@@ -348,6 +348,7 @@ class TaskExecutor extends ChangeNotifier {
     final history = <Map<String, String>>[];
     var parseFailures = 0;
 
+    var emptyStreak = 0;
     while (step < settings.maxSteps) {
       if (_cancelRequested) {
         _log(ChatMessage.system('Task cancelled by user.'));
@@ -371,10 +372,16 @@ class TaskExecutor extends ChangeNotifier {
         continue;
       }
       if (nodes.isEmpty) {
-        _log(ChatMessage.system('Screen appears empty (locked?). Waiting…'));
+        emptyStreak++;
+        _log(ChatMessage.system('Screen appears empty (locked?). Waiting… ($emptyStreak/4)'));
         await Future.delayed(const Duration(milliseconds: 1500));
+        if (emptyStreak >= 4) {
+          _log(ChatMessage.error('Ekran ağacı okunamadı; Erişilebilirlik iznini kontrol et.'));
+          return TaskStatus.failed;
+        }
         continue;
       }
+      emptyStreak = 0;
 
       final fullDump = _automation.formatNodes(nodes);
       _recovery.recordScreen(fullDump);
