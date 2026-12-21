@@ -4,6 +4,7 @@ import 'email_triage_service.dart';
 
 /// Inbox reading is disabled in this privacy-focused build.
 class InboxService {
+  static const MethodChannel _channel = MethodChannel('private_agent/inbox');
   InboxService._();
   static final InboxService instance = InboxService._();
 

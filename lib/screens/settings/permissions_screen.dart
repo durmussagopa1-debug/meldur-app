@@ -156,8 +156,6 @@ class _PermissionsScreenState extends State<PermissionsScreen>
               _sectionTitle('Communications & Inboxes'),
               for (final p in _service.permissions.where(
                 (p) =>
-                    p.type == AppPermissionType.sms ||
-                    p.type == AppPermissionType.notificationListener ||
                     p.type == AppPermissionType.contacts ||
                     p.type == AppPermissionType.notifications,
               )) ...[
