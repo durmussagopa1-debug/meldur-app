@@ -46,7 +46,7 @@ class CodeBlackService extends ChangeNotifier {
     notifyListeners();
     HapticFeedback.heavyImpact();
 
-    final navState = Meldur AI (DURMUŞ)App.navigatorKey.currentState;
+    final navState = PrivateAgentApp.navigatorKey.currentState;
     if (navState != null) {
       unawaited(navState.push(
         MaterialPageRoute(builder: (_) => const CodeBlackScreen()),

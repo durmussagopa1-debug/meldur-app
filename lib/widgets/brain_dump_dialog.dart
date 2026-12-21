@@ -90,7 +90,7 @@ class _BrainDumpDialogState extends State<BrainDumpDialog> {
             listenable: _service,
             builder: (context, _) {
               final isProcessing = _service.isProcessing;
-              final tasks = _service.lastÇalıştırdTasks;
+              final tasks = _service.lastExecutedTasks;
 
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

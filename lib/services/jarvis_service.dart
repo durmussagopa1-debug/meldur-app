@@ -392,7 +392,7 @@ class JarvisService extends ChangeNotifier {
   /// Displays a modal dialog safely using the global navigation key.
   void _showModalSafely(Widget dialog) {
     try {
-      final nav = Meldur AI (DURMUŞ)App.navigatorKey.currentState;
+      final nav = PrivateAgentApp.navigatorKey.currentState;
       if (nav != null && nav.context.mounted) {
         showDialog(
           context: nav.context,
