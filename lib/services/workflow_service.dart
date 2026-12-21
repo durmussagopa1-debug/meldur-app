@@ -246,7 +246,7 @@ class WorkflowService extends ChangeNotifier {
     return null;
   }
 
-  /// Executes a matched workflow on device hardware.
+  /// Çalıştırs a matched workflow on device hardware.
   Future<bool> executeWorkflow(JarvisWorkflow workflow) async {
     final system = SystemControlService.instance;
 

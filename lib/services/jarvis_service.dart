@@ -59,7 +59,7 @@ import 'vision_perception_service.dart';
 import 'voice_service.dart';
 import 'workflow_service.dart';
 
-/// Active operational phase of JARVIS.
+/// Active operational phase of Meldur AI (DURMUŞ).
 enum JarvisPhase {
   idle, // Standby, listening for wake word or prompt
   listening, // Actively recording user speech
@@ -68,7 +68,7 @@ enum JarvisPhase {
   speaking, // Vocalizing audio reply via TTS
 }
 
-/// Central controller for JARVIS Mode:
+/// Central controller for Meldur AI (DURMUŞ) Mode:
 /// - Always-On hands-free voice assistant with Wake Words ("Hey Jarvis", "Hello Jarvis", "Jarvis")
 /// - Ignores ambient room chatter in standby until wake word is recognized
 /// - Active conversational continuation window for hands-free follow-up queries
@@ -392,7 +392,7 @@ class JarvisService extends ChangeNotifier {
   /// Displays a modal dialog safely using the global navigation key.
   void _showModalSafely(Widget dialog) {
     try {
-      final nav = PrivateAgentApp.navigatorKey.currentState;
+      final nav = Meldur AI (DURMUŞ)App.navigatorKey.currentState;
       if (nav != null && nav.context.mounted) {
         showDialog(
           context: nav.context,
@@ -405,18 +405,18 @@ class JarvisService extends ChangeNotifier {
     }
   }
 
-  /// Called when user navigates into JARVIS mode.
+  /// Called when user navigates into Meldur AI (DURMUŞ) mode.
   void onEnterJarvisMode() {
     _isInJarvisMode = true;
     _standDown();
     startListening();
-    // Arm mid-air proximity sensor for zero-touch gestures while in JARVIS mode
+    // Arm mid-air proximity sensor for zero-touch gestures while in Meldur AI (DURMUŞ) mode
     unawaited(AirGestureService.instance.start());
     _statusMessage = 'STANDBY // SAY "HEY JAGUAR"';
     notifyListeners();
   }
 
-  /// Called when user leaves JARVIS mode to prevent background audio captures.
+  /// Called when user leaves Meldur AI (DURMUŞ) mode to prevent background audio captures.
   void onExitJarvisMode() {
     _isInJarvisMode = false;
     unawaited(AirGestureService.instance.stop());
@@ -458,7 +458,7 @@ class JarvisService extends ChangeNotifier {
   /// Session guard to ensure rich executive greeting is spoken once per session upon launch
   bool _hasGreetedThisSession = false;
 
-  /// Initial vocal greeting when user enters JARVIS mode.
+  /// Initial vocal greeting when user enters Meldur AI (DURMUŞ) mode.
   /// Dynamically synthesizes date, time, calendar meetings (e.g. Jack), and pending to-dos.
   Future<void> speakGreeting({bool force = false}) async {
     if (!force && _hasGreetedThisSession) return;
@@ -764,7 +764,7 @@ class JarvisService extends ChangeNotifier {
     }
 
     // 3. User is already awake (from previous "Hey Jarvis" greeting or manual screen tap):
-    // Execute direct follow-up commands!
+    // Çalıştır direct follow-up commands!
     if (_isAwake) {
       await processCommand(trimmed);
       return;
@@ -813,7 +813,7 @@ class JarvisService extends ChangeNotifier {
     }
   }
 
-  /// Processes a voice command through JARVIS intelligence.
+  /// Processes a voice command through Meldur AI (DURMUŞ) intelligence.
   Future<void> processCommand(String command) async {
     _wakeUp();
 
@@ -1646,7 +1646,7 @@ Mastering the boundless road.
       );
 
       final reply = res['success'] == true
-          ? 'I have created the file "$fileName" directly in your Downloads directory and written the contents into it, sir. Executed directly without accessing system settings or file managers.'
+          ? 'I have created the file "$fileName" directly in your Downloads directory and written the contents into it, sir. Çalıştırd directly without accessing system settings or file managers.'
           : 'Storage operation encountered an exception: ${res['message'] ?? 'Permission or I/O failure'}, sir.';
 
       _lastJarvisSpeech = reply;
@@ -1911,7 +1911,7 @@ Mastering the boundless road.
         _statusMessage = 'COMPUTING // ENGAGING ${matchedWf.name.toUpperCase()}';
         notifyListeners();
 
-        // 1. Execute hardware changes (volume, brightness, torch)
+        // 1. Çalıştır hardware changes (volume, brightness, torch)
         await WorkflowService.instance.executeWorkflow(matchedWf);
 
         // 2. Deliver completion with caring follow-up
@@ -2306,7 +2306,7 @@ Mastering the boundless road.
         // 1. Speak courteous acknowledgment completely
         await _voice.speak(ack);
 
-        // 2. Execute workflow
+        // 2. Çalıştır workflow
         _phase = JarvisPhase.executing;
         notifyListeners();
 
@@ -2879,7 +2879,7 @@ Mastering the boundless road.
         // 1. Speak acknowledgment completely
         await _voice.speak(ack);
 
-        // 2. Execute automation task on device
+        // 2. Çalıştır automation task on device
         _phase = JarvisPhase.executing;
         notifyListeners();
         final goalApproved = await ConfirmationGate.instance.requestApproval(

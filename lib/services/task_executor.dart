@@ -21,7 +21,7 @@ import 'voice_service.dart';
 
 enum ExecutorState { idle, running, paused }
 
-/// The heart of PrivateAgent: the observe -> think -> act feedback loop.
+/// The heart of Meldur AI (DURMUŞ): the observe -> think -> act feedback loop.
 ///
 /// 1. Verifies the accessibility service is enabled.
 /// 2. Tries skill-memory replay (macro) before spending LLM tokens.
@@ -268,7 +268,7 @@ class TaskExecutor extends ChangeNotifier {
   // Main loop
   // ------------------------------------------------------------------
 
-  /// Executes [goal]. When [telegramChatId] is set, completion (with a
+  /// Çalıştırs [goal]. When [telegramChatId] is set, completion (with a
   /// screenshot) is reported back through [onTaskFinished].
   Future<TaskStatus> executeTask(String goal, {String? telegramChatId}) async {
     if (isBusy) {
@@ -297,7 +297,7 @@ class TaskExecutor extends ChangeNotifier {
       if (!await _automation.isServiceEnabled()) {
         _log(
           ChatMessage.error(
-            'Accessibility service is OFF. Enable "PrivateAgent Screen '
+            'Accessibility service is OFF. Enable "Meldur AI (DURMUŞ) Screen '
             'Control" in system settings, then retry.',
           ),
         );
@@ -351,7 +351,7 @@ class TaskExecutor extends ChangeNotifier {
     var emptyStreak = 0;
     while (step < settings.maxSteps) {
       if (_cancelRequested) {
-        _log(ChatMessage.system('Task cancelled by user.'));
+        _log(ChatMessage.system('Görev kullanıcı tarafından iptal edildi.'));
         return TaskStatus.cancelled;
       }
       while (state == ExecutorState.paused) {
@@ -373,7 +373,7 @@ class TaskExecutor extends ChangeNotifier {
       }
       if (nodes.isEmpty) {
         emptyStreak++;
-        _log(ChatMessage.system('Screen appears empty (locked?). Waiting… ($emptyStreak/4)'));
+        _log(ChatMessage.system('Ekran boş görünüyor (kilitli mi?). Bekleniyor… ($emptyStreak/4)'));
         await Future.delayed(const Duration(milliseconds: 1500));
         if (emptyStreak >= 4) {
           _log(ChatMessage.error('Ekran ağacı okunamadı; Erişilebilirlik iznini kontrol et.'));
@@ -632,7 +632,7 @@ class TaskExecutor extends ChangeNotifier {
     final summary = switch (status) {
       TaskStatus.success => 'Task completed in $step step(s).',
       TaskStatus.cancelled => 'Task cancelled after $step step(s).',
-      TaskStatus.failed => 'Task failed after $step step(s).',
+      TaskStatus.failed => 'Görev başarısız oldu; adım: $step step(s).',
     };
     _log(ChatMessage.system(summary));
 
@@ -640,7 +640,7 @@ class TaskExecutor extends ChangeNotifier {
       await VoiceService.instance.speak(summary);
     }
     await SystemControlService.instance.notify(
-      'PrivateAgent — ${status.name}',
+      'Meldur AI (DURMUŞ) — ${status.name}',
       '$goal\n$summary',
     );
 

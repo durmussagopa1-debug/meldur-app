@@ -10,18 +10,18 @@ import 'theme/app_theme.dart';
 import 'widgets/arc_reactor_charging_dialog.dart';
 
 /// Root application widget with theme + onboarding routing.
-class PrivateAgentApp extends StatefulWidget {
-  const PrivateAgentApp({super.key});
+class Meldur AI (DURMUŞ)App extends StatefulWidget {
+  const Meldur AI (DURMUŞ)App({super.key});
 
   /// Global key for overlay dialogs and system-level screen pushes.
   static final GlobalKey<NavigatorState> navigatorKey =
       GlobalKey<NavigatorState>();
 
   @override
-  State<PrivateAgentApp> createState() => _PrivateAgentAppState();
+  State<Meldur AI (DURMUŞ)App> createState() => _Meldur AI (DURMUŞ)AppState();
 }
 
-class _PrivateAgentAppState extends State<PrivateAgentApp> {
+class _Meldur AI (DURMUŞ)AppState extends State<Meldur AI (DURMUŞ)App> {
   final _settings = SettingsService.instance;
   bool _chargingHudModalOpen = false;
 
@@ -29,7 +29,7 @@ class _PrivateAgentAppState extends State<PrivateAgentApp> {
   void initState() {
     super.initState();
     ConfirmationGate.instance.registerPrompt(({required action, required details}) async {
-      final ctx = PrivateAgentApp.navigatorKey.currentContext;
+      final ctx = Meldur AI (DURMUŞ)App.navigatorKey.currentContext;
       if (ctx == null) return false;
       final result = await showDialog<bool>(
         context: ctx,
@@ -76,7 +76,7 @@ class _PrivateAgentAppState extends State<PrivateAgentApp> {
     if (ChargingTelemetryService.instance.showCinematicHud.value &&
         !_chargingHudModalOpen) {
       ChargingTelemetryService.instance.showCinematicHud.value = false;
-      final nav = PrivateAgentApp.navigatorKey.currentState;
+      final nav = Meldur AI (DURMUŞ)App.navigatorKey.currentState;
       if (nav != null) {
         _chargingHudModalOpen = true;
         showDialog(
@@ -97,7 +97,7 @@ class _PrivateAgentAppState extends State<PrivateAgentApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      navigatorKey: PrivateAgentApp.navigatorKey,
+      navigatorKey: Meldur AI (DURMUŞ)App.navigatorKey,
       title: 'Meldur AI',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),

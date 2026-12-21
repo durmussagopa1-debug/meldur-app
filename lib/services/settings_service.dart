@@ -7,12 +7,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 ///   observe → think → act loop (accessibility service required).
 /// - [chat]: plain chatbot mode — messages get a conversational LLM reply,
 ///   no screen reading and no device actions.
-/// - [jarvis]: JARVIS mode — hands-free voice-first autonomous agent & assistant
+/// - [jarvis]: Meldur AI (DURMUŞ) mode — hands-free voice-first autonomous agent & assistant
 ///   with live holographic Iron Man HUD animation, intelligent action/chat routing,
 ///   and full device control.
 enum AppMode { agent, chat, jarvis }
 
-/// Visual HUD display style for JARVIS mode.
+/// Visual HUD display style for Meldur AI (DURMUŞ) mode.
 ///
 /// - [arcReactor]: Arc Reactor (3D spherical consciousness core with gyroscopic armillary rings).
 /// - [jarvis]: Jarvis (3D Iron Man hologram suit avatar with reactive telemetry).
@@ -218,7 +218,7 @@ class SettingsService extends ChangeNotifier {
   // Appearance, voice & onboarding
   // ------------------------------------------------------------------
 
-  /// Visual HUD display style for JARVIS mode.
+  /// Visual HUD display style for Meldur AI (DURMUŞ) mode.
   /// Options: [JarvisScreenStyle.arcReactor] ("Arc Reactor"), [JarvisScreenStyle.jarvis] ("Jarvis").
   JarvisScreenStyle get jarvisScreenStyle {
     final raw = _prefs?.getString('jarvis_screen_style') ?? 'arcReactor';
@@ -233,7 +233,7 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Whether JARVIS listens continuously like Google Home without tapping.
+  /// Whether Meldur AI (DURMUŞ) listens continuously like Google Home without tapping.
   bool get jarvisAlwaysOn => _prefs?.getBool('jarvis_always_on') ?? true;
   Future<void> setJarvisAlwaysOn(bool value) async {
     await _prefs?.setBool('jarvis_always_on', value);
@@ -248,7 +248,7 @@ class SettingsService extends ChangeNotifier {
   }
 
   /// Studio Neural Voice (Edge-TTS) for ultra-realistic human speech.
-  /// Defaults to en-GB-RyanNeural (Paul Bettany British JARVIS style).
+  /// Defaults to en-GB-RyanNeural (Paul Bettany British Meldur AI (DURMUŞ) style).
   String get jarvisNeuralVoice =>
       _prefs?.getString('jarvis_neural_voice') ?? 'tr-TR-AhmetNeural';
   Future<void> setJarvisNeuralVoice(String value) async {
@@ -409,7 +409,7 @@ class SettingsService extends ChangeNotifier {
   // Autonomous Proactive Vocalization & Scheduled Nudges
   // ------------------------------------------------------------------
 
-  /// Master switch: whether JARVIS can speak up proactively on its own
+  /// Master switch: whether Meldur AI (DURMUŞ) can speak up proactively on its own
   bool get jarvisAutoSpeakEnabled =>
       _prefs?.getBool('jarvis_auto_speak_enabled') ?? true;
   Future<void> setJarvisAutoSpeakEnabled(bool value) async {
@@ -417,7 +417,7 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Whether JARVIS automatically opens a hands-free confirmation window
+  /// Whether Meldur AI (DURMUŞ) automatically opens a hands-free confirmation window
   /// ("Yes" or "No") after asking a proactive question
   bool get proactiveVoiceConfirmationEnabled =>
       _prefs?.getBool('proactive_voice_confirmation_enabled') ?? true;

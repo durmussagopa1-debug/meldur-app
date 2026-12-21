@@ -906,7 +906,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 proactive.dismissSuggestion();
                 _submit(goal);
               },
-              child: const Text('Execute', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700)),
+              child: const Text('Çalıştır', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700)),
             ),
             const SizedBox(width: 4),
             IconButton(

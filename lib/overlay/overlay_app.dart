@@ -38,9 +38,9 @@ class _OverlayAppState extends State<OverlayApp>
 
   bool _expanded = false;
 
-  // JARVIS Real-Time Phase State
+  // Meldur AI (DURMUŞ) Real-Time Phase State
   String _jarvisPhase = 'idle'; // 'idle', 'listening', 'thinking', 'speaking', 'executing'
-  String _jarvisStatus = 'STANDBY // SAY "HEY JARVIS"';
+  String _jarvisStatus = 'STANDBY // SAY "HEY Meldur AI (DURMUŞ)"';
   String? _screenSummary;
   String _summaryTitle = 'Screen Article Summary';
 

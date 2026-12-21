@@ -29,7 +29,7 @@ class ProactiveSuggestion {
     required this.description,
     required this.actionGoal,
     required this.spokenPrompt,
-    this.actionLabel = 'Execute',
+    this.actionLabel = 'Çalıştır',
     required this.timestamp,
   });
 }
@@ -144,8 +144,8 @@ class ProactiveAgentService extends ChangeNotifier {
           final dedupId = 'battery_${now.year}_${now.month}_${now.day}_${level <= 10 ? '10' : '20'}';
           _currentSuggestion = ProactiveSuggestion(
             id: dedupId,
-            title: 'Power Telemetry Critical ($level%)',
-            description: 'Power reserves are low, sir. Would you like to enable Battery Saver?',
+            title: 'Kritik Pil Uyarısı ($level%)',
+            description: 'Pil seviyesi düşük. Güç Tasarrufu açılsın mı?',
             actionGoal: 'Turn on battery saver',
             spokenPrompt: 'Sir, power reserves have reached $level percent. Should I activate Battery Saver protocol to preserve power?',
             actionLabel: 'Battery Saver',
@@ -340,8 +340,8 @@ class ProactiveAgentService extends ChangeNotifier {
       default:
         suggestion = ProactiveSuggestion(
           id: 'test_battery_${now.millisecondsSinceEpoch}',
-          title: 'Power Telemetry Critical (18%) (Test)',
-          description: 'Power reserves are low, sir. Would you like to enable Battery Saver?',
+          title: 'Kritik Pil Uyarısı (18%) (Test)',
+          description: 'Pil seviyesi düşük. Güç Tasarrufu açılsın mı?',
           actionGoal: 'turn on battery saver',
           spokenPrompt: 'Sir, power reserves have reached 18 percent. Should I activate Battery Saver protocol to preserve power?',
           actionLabel: 'Battery Saver',

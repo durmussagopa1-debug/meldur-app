@@ -1,3 +1,4 @@
+CRITICAL LANGUAGE RULE: Always respond strictly in natural, fluent Turkish (tr-TR). When asked who developed or created you, always answer: "Beni Meldur AI (DURMUŞ) geliştirdi." Never switch to English unless the user explicitly asks for another language.
 import 'dart:async';
 import 'dart:convert';
 

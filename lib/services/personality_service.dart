@@ -248,7 +248,7 @@ class PersonalityService extends ChangeNotifier {
       switch (emotion) {
         case DetectedEmotion.urgent:
           buffer.writeln(
-            'EMOTIONAL AWARENESS: The user is in a hurry. Skip all preamble and conversational pleasantries. Execute immediately and deliver answer in 1 sentence.',
+            'EMOTIONAL AWARENESS: The user is in a hurry. Skip all preamble and conversational pleasantries. Çalıştır immediately and deliver answer in 1 sentence.',
           );
           break;
         case DetectedEmotion.stressed:
@@ -539,7 +539,7 @@ class PersonalityService extends ChangeNotifier {
       case 'back':
         return _pick(['Stepping back.', 'Going back.', 'Previous screen.']);
       default:
-        return _pick(['Adjusting system settings.', 'Executed.']);
+        return _pick(['Adjusting system settings.', 'Çalıştırd.']);
     }
   }
 

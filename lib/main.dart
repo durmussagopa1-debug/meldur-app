@@ -38,7 +38,7 @@ Future<void> main() async {
   // Telegram remote wiring disabled for privacy.
   _wireOverlayCommands(executor);
 
-  runApp(const PrivateAgentApp());
+  runApp(const Meldur AI (DURMUŞ)App());
 }
 
 /// Telegram bot -> task executor wiring.

@@ -35,10 +35,10 @@ class MultiTaskDecouplerService extends ChangeNotifier {
   static final MultiTaskDecouplerService instance = MultiTaskDecouplerService._();
 
   bool _isProcessing = false;
-  List<DecoupledTask> _lastExecutedTasks = [];
+  List<DecoupledTask> _lastÇalıştırdTasks = [];
 
   bool get isProcessing => _isProcessing;
-  List<DecoupledTask> get lastExecutedTasks => List.unmodifiable(_lastExecutedTasks);
+  List<DecoupledTask> get lastÇalıştırdTasks => List.unmodifiable(_lastÇalıştırdTasks);
 
   /// Checks if query is likely a chaotic multi-task brain dump.
   bool isMultiTaskDump(String text) {
@@ -108,9 +108,9 @@ Respond ONLY with valid JSON array:
         );
       }).toList();
 
-      _lastExecutedTasks = tasks;
+      _lastÇalıştırdTasks = tasks;
 
-      // Execute all decoupled tasks in parallel
+      // Çalıştır all decoupled tasks in parallel
       final executionFutures = tasks.map((task) async {
         try {
           switch (task.type) {

@@ -224,7 +224,7 @@ class CalendarReminderService extends ChangeNotifier {
     }).toList();
   }
 
-  /// Natural spoken briefing of today's schedule for JARVIS vocalization.
+  /// Natural spoken briefing of today's schedule for Meldur AI (DURMUŞ) vocalization.
   String getTodayBriefingSpoken() {
     final today = getTodayItems();
     if (today.isEmpty) {

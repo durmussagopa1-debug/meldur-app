@@ -90,7 +90,7 @@ class _BrainDumpDialogState extends State<BrainDumpDialog> {
             listenable: _service,
             builder: (context, _) {
               final isProcessing = _service.isProcessing;
-              final tasks = _service.lastExecutedTasks;
+              final tasks = _service.lastÇalıştırdTasks;
 
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -185,7 +185,7 @@ class _BrainDumpDialogState extends State<BrainDumpDialog> {
                   ),
                   const SizedBox(height: 12),
 
-                  // Execute Button
+                  // Çalıştır Button
                   ElevatedButton.icon(
                     onPressed: isProcessing ? null : _processDump,
                     icon: isProcessing
