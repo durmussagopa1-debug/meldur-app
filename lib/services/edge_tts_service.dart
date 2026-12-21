@@ -539,7 +539,7 @@ class EdgeTtsService {
           'Cache-Control': 'no-cache',
           'Origin': 'chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold',
           'Accept-Encoding': 'gzip, deflate, br, zstd',
-          'Accept-Language': 'en-US,en;q=0.9',
+          'Accept-Language': 'tr-TR,en;q=0.9',
           'Cookie': 'muid=${_generateMuid()};',
         },
       ).timeout(const Duration(seconds: 7));
