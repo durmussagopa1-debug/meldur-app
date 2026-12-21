@@ -341,7 +341,7 @@ class JarvisService extends ChangeNotifier {
     // - standalone (jarvis | javis | jervis | jarves | jarvice | charvis | garvis | jarvi)
     // - (wake up jarvis | jarvis wake up | jarvis please)
     final wakePattern = RegExp(
-      r'\b(?:(?:hey|alo|selam|tamam|ok|okay|yo|listen|wake\s+up|uyan|dear)\s+(?:meldur|melthur|meldir|maldur|meldor|meldu|jarvis|javis|jervis|jarves|jarvice|charvis|garvis|gervis|travis|service|davis|davies|harvest|jarvi|google)|(?:meldur|melthur|meldir|maldur|meldor|meldu|jarvis|javis|jervis|jarves|jarvice|charvis|garvis|gervis|jarvi)\s+(?:wake\s+up|please|online|ac|bak|dinle)|(?:meldur|melthur|meldir|maldur|meldor|meldu|jarvis|javis|jervis|jarves|jarvice|charvis|garvis|gervis|jarvi)|(?:hey|okay|ok|hello|hi)\s+google)\b',
+      r'\b(?:(?:hey|alo|selam|tamam|ok|okay|yo|listen|wake\s+up|uyan|dear)\s+(?:meldur|melthur|meldir|maldur|meldor|meldu)|(?:meldur|melthur|meldir|maldur|meldor|meldu)\s+(?:wake\s+up|please|online|ac|bak|dinle)|(?:meldur|melthur|meldir|maldur|meldor|meldu))\b',
       caseSensitive: false,
     );
 
