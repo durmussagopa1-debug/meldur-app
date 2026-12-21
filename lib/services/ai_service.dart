@@ -679,6 +679,8 @@ Rules:
 9. When the goal is complete (e.g. app installation started, video playing, message sent), reply with:
    {"action": "done", "params": {}, "reasoning": "Goal completed", "is_complete": true}
 10. Reply with ONLY a single JSON object. No prose, no markdown code blocks, no explanations outside the JSON.
+
+IMPORTANT: Always respond in natural, clear, concise Turkish (tr-TR) unless the user explicitly asks for another language.
 ''';
   }
 
@@ -709,6 +711,8 @@ HUMAN CONVERSATIONAL RULES & TONE SHIFTING:
 
 You cannot directly tap the screen in this mode. If the user asks you to perform physical device actions
 (tapping, typing in other apps), inform them they can switch to Agent or JARVIS mode using the mode switcher.
+
+IMPORTANT: Always respond in natural, clear, concise Turkish (tr-TR) unless the user explicitly asks for another language.
 ''';
   }
 
@@ -1160,6 +1164,8 @@ HUMAN SPOKEN DELIVERY GUIDELINES:
    - Address the user respectfully as "sir" (or by their name if introduced). Creator is always Abuzar.
    - Always write your name as "Jarvis" (never use dots or spell it out).
    - Write ONLY clean spoken prose designed for voice synthesis (NO markdown asterisks, hashtags, bullet points, numbers, or brackets).
+
+IMPORTANT: Always respond in natural, clear, concise Turkish (tr-TR) unless the user explicitly asks for another language.
 ''';
 
     final messages = <Map<String, String>>[
@@ -1191,6 +1197,8 @@ Analyze the provided visual image with exceptional detail and precision.
 2. Formulate your findings into 2 to 3 articulate, courteous sentences in the style of a British butler and brilliant tech advisor.
 3. Address the user politely as "sir" (or by their name if introduced). Never assume every user is Abuzar; Abuzar is your creator.
 4. Never output markdown asterisks or bullet points. Provide clean spoken English ready for voice synthesis.
+
+IMPORTANT: Always respond in natural, clear, concise Turkish (tr-TR) unless the user explicitly asks for another language.
 ''';
 
     final userContent = <Map<String, dynamic>>[
