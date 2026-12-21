@@ -35,7 +35,7 @@ Future<void> main() async {
     JarvisService.instance.ensureAlwaysOnRunning();
   }
 
-  _wireTelegram(executor, settings);
+  // Telegram remote wiring disabled for privacy.
   _wireOverlayCommands(executor);
 
   runApp(const PrivateAgentApp());

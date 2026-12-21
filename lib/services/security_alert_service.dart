@@ -77,10 +77,10 @@ class SecurityAlertService extends ChangeNotifier {
     final ownerChatId = settings.telegramOwnerChatId;
     if (telegram.isRunning && ownerChatId.isNotEmpty) {
       try {
-        await telegram.sendMessage(
-          ownerChatId,
-          '🚨 JARVIS SECURITY ALERT:\n$alertMessage',
-        );
+//         await telegram.sendMessage(
+//           ownerChatId,
+//           '🚨 JARVIS SECURITY ALERT:\n$alertMessage',
+//         );
       } catch (_) {}
     }
   }

@@ -2,17 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_overlay_window/flutter_overlay_window.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import 'inbox_service.dart';
 import 'screen_automation_service.dart';
 
 enum AppPermissionType {
   microphone,
-  sms,
   contacts,
   notifications,
   accessibility,
   overlay,
-  notificationListener,
   batteryOptimization,
 }
 
@@ -35,7 +32,7 @@ class AppPermissionInfo {
 }
 
 /// Centralized permissions manager that audits and requests all Android permissions
-/// for hands-free voice, SMS inbox, email triage, and device automation.
+/// for hands-free voice, contacts and device automation.
 class PermissionManagerService extends ChangeNotifier {
   PermissionManagerService._();
   static final PermissionManagerService instance = PermissionManagerService._();
@@ -54,7 +51,6 @@ class PermissionManagerService extends ChangeNotifier {
     notifyListeners();
 
     final micStatus = await Permission.microphone.isGranted;
-    final smsStatus = await Permission.sms.isGranted;
     final contactsStatus = await Permission.contacts.isGranted;
     final notifStatus = await Permission.notification.isGranted;
     final batteryStatus = await Permission.ignoreBatteryOptimizations.isGranted;
@@ -63,8 +59,6 @@ class PermissionManagerService extends ChangeNotifier {
         await ScreenAutomationService.instance.isServiceEnabled();
     final overlayStatus =
         await FlutterOverlayWindow.isPermissionGranted();
-    final notifListenerStatus =
-        await InboxService.instance.isNotificationListenerEnabled();
 
     _permissions = [
       AppPermissionInfo(
@@ -75,26 +69,11 @@ class PermissionManagerService extends ChangeNotifier {
         isGranted: micStatus,
       ),
       AppPermissionInfo(
-        type: AppPermissionType.sms,
-        title: 'SMS Inbox & Messaging',
-        description: 'Allows reading incoming SMS messages, verification codes, and drafting text replies.',
-        icon: Icons.sms_outlined,
-        isGranted: smsStatus,
-      ),
-      AppPermissionInfo(
         type: AppPermissionType.contacts,
         title: 'Contacts Access',
         description: 'Resolves names for voice commands like "Text John" or "Call Mom".',
         icon: Icons.contacts_outlined,
         isGranted: contactsStatus,
-      ),
-      AppPermissionInfo(
-        type: AppPermissionType.notificationListener,
-        title: 'Email & Notification Access',
-        description: 'Enables live incoming email triage and notification summaries for Gmail & Outlook.',
-        icon: Icons.mark_email_unread_outlined,
-        isGranted: notifListenerStatus,
-        isSystemSettingsOnly: true,
       ),
       AppPermissionInfo(
         type: AppPermissionType.accessibility,
@@ -141,11 +120,6 @@ class PermissionManagerService extends ChangeNotifier {
         await refresh();
         return status.isGranted;
 
-      case AppPermissionType.sms:
-        final status = await Permission.sms.request();
-        await refresh();
-        return status.isGranted;
-
       case AppPermissionType.contacts:
         final status = await Permission.contacts.request();
         await refresh();
@@ -164,10 +138,6 @@ class PermissionManagerService extends ChangeNotifier {
         await InboxService.instance.openOverlaySettings();
         return false;
 
-      case AppPermissionType.notificationListener:
-        await InboxService.instance.openNotificationListenerSettings();
-        return false;
-
       case AppPermissionType.batteryOptimization:
         await InboxService.instance.openBatteryOptimizationSettings();
         return false;
@@ -178,7 +148,6 @@ class PermissionManagerService extends ChangeNotifier {
   Future<void> requestAllCorePermissions() async {
     await [
       Permission.microphone,
-      Permission.sms,
       Permission.contacts,
       Permission.notification,
     ].request();

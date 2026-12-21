@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'confirmation_gate.dart';
+
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -29,7 +31,6 @@ import 'finance_tracking_service.dart';
 import 'floating_copilot_service.dart';
 import 'form_filling_service.dart';
 import 'hermes_evolution_service.dart';
-import 'inbox_service.dart';
 import 'jarvis_tools_service.dart';
 import 'macro_recorder_service.dart';
 import 'message_drafting_service.dart';
@@ -1692,6 +1693,19 @@ Mastering the boundless road.
       // Hand off to autonomous task executor to tap "Install" on the screen!
       _phase = JarvisPhase.executing;
       notifyListeners();
+      final installApproved = await ConfirmationGate.instance.requestApproval(
+        action: 'Uygulama Yükleme',
+        details: '$targetApp uygulamasını Play Store üzerinden yükle',
+      );
+      if (!installApproved) {
+        _phase = JarvisPhase.speaking;
+        const cancelSpeech = 'Uygulama yükleme onaylanmadığı için iptal edildi.';
+        _lastJarvisSpeech = cancelSpeech;
+        _statusMessage = 'INSTALLATION CANCELLED';
+        notifyListeners();
+        await _voice.speak(cancelSpeech);
+        return;
+      }
       final status = await _executor.executeTask('install $targetApp on Play Store');
       _phase = JarvisPhase.speaking;
       if (status == TaskStatus.success) {
@@ -2558,7 +2572,7 @@ Mastering the boundless road.
 
         String emailReply;
         if (isInboxCheck) {
-          emailReply = await InboxService.instance.getEmailSummary();
+          emailReply = 'Bu güvenli sürümde e-posta bildirimlerini okuma kapalı.';
         } else {
           final triage = await EmailTriageService.instance.triageEmail(trimmed);
           emailReply = '${triage.summary} Priority is flagged as ${triage.priority.name}. Would you like me to open a draft reply for you, sir?';
@@ -2566,7 +2580,7 @@ Mastering the boundless road.
 
         _lastJarvisSpeech = emailReply;
         _phase = JarvisPhase.speaking;
-        _statusMessage = 'EMAIL INBOX PROCESSED';
+        _statusMessage = 'EMAIL CHECK BLOCKED';
         notifyListeners();
         await _voice.speak(emailReply);
         break;
@@ -2582,10 +2596,10 @@ Mastering the boundless road.
             lowerMsg.contains('read my sms');
 
         if (isSmsCheck) {
-          final smsReply = await InboxService.instance.getSmsSummary();
+          final smsReply = 'Bu güvenli sürümde SMS gelen kutusunu okuma kapalı.';
           _lastJarvisSpeech = smsReply;
           _phase = JarvisPhase.speaking;
-          _statusMessage = 'SMS INBOX PROCESSED';
+          _statusMessage = 'SMS CHECK BLOCKED';
           notifyListeners();
           await _voice.speak(smsReply);
         } else {
@@ -2596,14 +2610,7 @@ Mastering the boundless road.
           _statusMessage = 'MESSAGE DRAFT PREPARED';
           notifyListeners();
           await _voice.speak(reply);
-          await MessageDraftingService.instance.dispatchDraft(
-            MessageDraft(
-              channel: trimmed.toLowerCase().contains('whatsapp') ? MessageChannel.whatsapp : MessageChannel.sms,
-              recipient: '',
-              body: draftText,
-            ),
-          );
-        }
+}
         break;
 
       case JarvisIntentType.vision:
@@ -2875,6 +2882,19 @@ Mastering the boundless road.
         // 2. Execute automation task on device
         _phase = JarvisPhase.executing;
         notifyListeners();
+        final goalApproved = await ConfirmationGate.instance.requestApproval(
+          action: 'Hassas Otomasyon Görevi',
+          details: goal,
+        );
+        if (!goalApproved) {
+          _phase = JarvisPhase.speaking;
+          const cancelSpeech = 'Görev onaylanmadığı için iptal edildi.';
+          _lastJarvisSpeech = cancelSpeech;
+          _statusMessage = 'TASK CANCELLED';
+          notifyListeners();
+          await _voice.speak(cancelSpeech);
+          return;
+        }
         final status = await _executor.executeTask(goal);
 
         // 3. Deliver completion with caring follow-up

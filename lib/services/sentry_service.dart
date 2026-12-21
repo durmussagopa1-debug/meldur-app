@@ -107,9 +107,9 @@ class SentryService extends ChangeNotifier {
           '🛡 *Status*: Intruder snapshot acquired & logged.';
 
       if (photoBase64.isNotEmpty) {
-        await TelegramService.instance.sendPhoto(ownerChat, photoBase64, caption: caption);
+        // await TelegramService.instance.sendPhoto(ownerChat, photoBase64, caption: caption);
       } else {
-        await TelegramService.instance.sendMessage(ownerChat, caption);
+        // await TelegramService.instance.sendMessage(ownerChat, caption);
       }
     }
   }

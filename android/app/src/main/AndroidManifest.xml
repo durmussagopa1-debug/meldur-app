@@ -23,9 +23,6 @@
     <uses-permission android:name="android.permission.WRITE_CONTACTS" />
 
     <!-- SMS Inbox & Messaging -->
-    <uses-permission android:name="android.permission.READ_SMS" />
-    <uses-permission android:name="android.permission.RECEIVE_SMS" />
-    <uses-permission android:name="android.permission.SEND_SMS" />
 
     <!-- Notifications -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -99,16 +96,7 @@
                 android:value="Shows the PrivateAgent floating control bubble and transcript panel on top of other apps while the agent performs UI automation." />
         </service>
 
-        <!-- Notification Listener for live email & SMS inbox triage -->
-        <service
-            android:name=".InboxNotificationListenerService"
-            android:label="PrivateAgent Email &amp; SMS Listener"
-            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.service.notification.NotificationListenerService" />
-            </intent-filter>
-        </service>
+
 
         <!-- FileProvider for Jarvis Eye camera snapshot captures -->
         <provider

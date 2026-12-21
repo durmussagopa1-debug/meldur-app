@@ -61,7 +61,7 @@ Write ONLY the exact message text to be sent — no greeting to the user, no exp
       body: draftText,
       subject: 'Draft for $recipient: $draftText',
     );
-    await dispatchDraft(draft);
+    // Sending is deferred until explicit user approval.
     return draft;
   }
 

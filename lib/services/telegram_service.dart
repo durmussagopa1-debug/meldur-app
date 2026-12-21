@@ -57,6 +57,7 @@ class TelegramService extends ChangeNotifier {
   }
 
   Future<void> _pollLoop() async {
+    return;
     while (_running) {
       try {
         final offset = SettingsService.instance.telegramUpdateOffset;
@@ -124,21 +125,7 @@ class TelegramService extends ChangeNotifier {
   // ------------------------------------------------------------------
 
   Future<bool> sendMessage(String chatId, String text) async {
-    if (_token.isEmpty) return false;
-    try {
-      final res = await _client.post(
-        Uri.parse('$_api/sendMessage'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'chat_id': chatId,
-          // Telegram hard limit is 4096 chars.
-          'text': text.length > 4000 ? '${text.substring(0, 4000)}…' : text,
-        }),
-      );
-      return res.statusCode == 200;
-    } catch (_) {
-      return false;
-    }
+    return false;
   }
 
   /// Sends a PNG screenshot (base64) as a photo message.
@@ -149,24 +136,7 @@ class TelegramService extends ChangeNotifier {
 
   /// Sends a photo (base64 string or byte array) to Telegram with custom caption.
   Future<bool> sendPhoto(String chatId, dynamic photoData, {String? caption}) async {
-    if (_token.isEmpty) return false;
-    try {
-      final List<int> bytes = photoData is String
-          ? base64Decode(photoData)
-          : (photoData as List<int>);
-      if (bytes.isEmpty) return false;
-      final request = http.MultipartRequest(
-          'POST', Uri.parse('$_api/sendPhoto'))
-        ..fields['chat_id'] = chatId
-        ..fields['caption'] = caption ?? '📸 J.A.R.V.I.S. Photo Telemetry'
-        ..files.add(http.MultipartFile.fromBytes(
-            'photo', bytes,
-            filename: 'snapshot.jpg'));
-      final streamed = await _client.send(request);
-      return streamed.statusCode == 200;
-    } catch (_) {
-      return false;
-    }
+    return false;
   }
 
   /// Convenience formatter for task-finished push messages.

@@ -100,28 +100,28 @@ class VoiceService {
     try {
       switch (profile) {
         case 'friday':
-          await _tts.setLanguage('en-IE');
+          await _tts.setLanguage('tr-TR');
           await _tts.setPitch(1.05);
           await _tts.setSpeechRate(0.52);
           break;
         case 'stark':
-          await _tts.setLanguage('en-US');
+          await _tts.setLanguage('tr-TR'); // Türkçe TTS önceliği
           await _tts.setPitch(0.95);
           await _tts.setSpeechRate(0.55);
           break;
         case 'kip':
-          await _tts.setLanguage('en-GB');
+          await _tts.setLanguage('tr-TR');
           await _tts.setPitch(0.78);
           await _tts.setSpeechRate(0.48);
           break;
         case 'cortana':
-          await _tts.setLanguage('en-US');
+          await _tts.setLanguage('tr-TR');
           await _tts.setPitch(1.10);
           await _tts.setSpeechRate(0.52);
           break;
         case 'paul':
         default:
-          await _tts.setLanguage('en-GB');
+          await _tts.setLanguage('tr-TR');
           await _tts.setPitch(0.86);
           await _tts.setSpeechRate(0.48);
 
@@ -179,7 +179,7 @@ class VoiceService {
       _ttsReady = true;
     } catch (_) {
       try {
-        await _tts.setLanguage('en-US');
+        await _tts.setLanguage('tr-TR');
         _ttsReady = true;
       } catch (_) {
         _ttsReady = false;

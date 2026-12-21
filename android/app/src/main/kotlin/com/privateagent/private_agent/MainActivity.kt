@@ -178,95 +178,18 @@ class MainActivity : FlutterActivity() {
 
     private fun triggerSentryAlarm(deltaMagnitude: Float) {
         mainHandler.post {
-            captureFrontCameraPhotoSilent { photoBase64, photoPath ->
-                val payload = mapOf(
-                    "type" to "sentry_breach",
-                    "timestamp" to System.currentTimeMillis(),
-                    "delta" to deltaMagnitude.toDouble(),
-                    "base64" to (photoBase64 ?: ""),
-                    "path" to (photoPath ?: "")
-                )
-                accessibilityChannel?.invokeMethod("onSentryMovementDetected", payload)
-            }
+            val payload = mapOf(
+                "type" to "sentry_breach",
+                "timestamp" to System.currentTimeMillis(),
+                "delta" to deltaMagnitude.toDouble(),
+                "base64" to "",
+                "path" to ""
+            )
+            accessibilityChannel?.invokeMethod("onSentryMovementDetected", payload)
         }
     }
 
-    private fun captureFrontCameraPhotoSilent(onCaptured: (String?, String?) -> Unit) {
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                val cm = getSystemService(Context.CAMERA_SERVICE) as? CameraManager
-                val frontCameraId = cm?.cameraIdList?.firstOrNull { id ->
-                    val chars = cm.getCameraCharacteristics(id)
-                    chars.get(CameraCharacteristics.LENS_FACING) == CameraCharacteristics.LENS_FACING_FRONT
-                } ?: cm?.cameraIdList?.firstOrNull()
-
-                if (frontCameraId != null && cm != null) {
-                    val photoDir = File(cacheDir, "sentry_snapshots").apply { mkdirs() }
-                    val photoFile = File(photoDir, "sentry_intruder_${System.currentTimeMillis()}.jpg")
-
-                    val reader = android.media.ImageReader.newInstance(640, 480, android.graphics.ImageFormat.JPEG, 2)
-                    reader.setOnImageAvailableListener({ ir ->
-                        try {
-                            val img = ir.acquireLatestImage()
-                            if (img != null) {
-                                val buffer = img.planes[0].buffer
-                                val bytes = ByteArray(buffer.remaining())
-                                buffer.get(bytes)
-                                img.close()
-                                photoFile.writeBytes(bytes)
-                                val b64 = Base64.encodeToString(bytes, Base64.NO_WRAP)
-                                onCaptured(b64, photoFile.absolutePath)
-                                return@setOnImageAvailableListener
-                            }
-                        } catch (_: Exception) {}
-                        onCaptured(null, null)
-                    }, mainHandler)
-
-                    cm.openCamera(frontCameraId, object : CameraDevice.StateCallback() {
-                        override fun onOpened(camera: CameraDevice) {
-                            try {
-                                val captureBuilder = camera.createCaptureRequest(CameraDevice.TEMPLATE_STILL_CAPTURE)
-                                captureBuilder.addTarget(reader.surface)
-                                camera.createCaptureSession(listOf(reader.surface), object : android.hardware.camera2.CameraCaptureSession.StateCallback() {
-                                    override fun onConfigured(session: android.hardware.camera2.CameraCaptureSession) {
-                                        try {
-                                            session.capture(captureBuilder.build(), object : android.hardware.camera2.CameraCaptureSession.CaptureCallback() {
-                                                override fun onCaptureCompleted(s: android.hardware.camera2.CameraCaptureSession, request: android.hardware.camera2.CaptureRequest, total: android.hardware.camera2.TotalCaptureResult) {
-                                                    mainHandler.postDelayed({
-                                                        try { camera.close() } catch (_: Exception) {}
-                                                    }, 500L)
-                                                }
-                                            }, mainHandler)
-                                        } catch (_: Exception) {
-                                            try { camera.close() } catch (_: Exception) {}
-                                            onCaptured(null, null)
-                                        }
-                                    }
-                                    override fun onConfigureFailed(session: android.hardware.camera2.CameraCaptureSession) {
-                                        try { camera.close() } catch (_: Exception) {}
-                                        onCaptured(null, null)
-                                    }
-                                }, mainHandler)
-                            } catch (e: Exception) {
-                                try { camera.close() } catch (_: Exception) {}
-                                onCaptured(null, null)
-                            }
-                        }
-                        override fun onDisconnected(camera: CameraDevice) {
-                            try { camera.close() } catch (_: Exception) {}
-                            onCaptured(null, null)
-                        }
-                        override fun onError(camera: CameraDevice, error: Int) {
-                            try { camera.close() } catch (_: Exception) {}
-                            onCaptured(null, null)
-                        }
-                    }, mainHandler)
-                    return
-                }
-            }
-        } catch (_: Exception) {}
-        onCaptured(null, null)
-    }
+    
 
     // -----------------------------------------------------------------
     // Air Gestures Zero-Touch Proximity Sensor Listener & Dispatcher
@@ -664,6 +587,9 @@ class MainActivity : FlutterActivity() {
     private fun buildRecognitionIntent(): Intent {
         return Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "tr-TR")
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "tr-TR")
+            putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, false)
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
             putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, packageName)
@@ -729,63 +655,6 @@ class MainActivity : FlutterActivity() {
                     "openAppInfoSettings" -> {
                         val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
                             data = Uri.fromParts("package", packageName, null)
-                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        }
-                        startActivity(intent)
-                        result.success(true)
-                    }
-
-                    "getSmsMessages" -> {
-                        val limit = (call.argument<Number>("limit") ?: 20).toInt()
-                        try {
-                            val messages = mutableListOf<Map<String, Any>>()
-                            val cursor = contentResolver.query(
-                                Uri.parse("content://sms/inbox"),
-                                arrayOf("_id", "address", "body", "date", "read"),
-                                null, null, "date DESC LIMIT $limit"
-                            )
-                            cursor?.use {
-                                val addressIdx = it.getColumnIndex("address")
-                                val bodyIdx = it.getColumnIndex("body")
-                                val dateIdx = it.getColumnIndex("date")
-                                val readIdx = it.getColumnIndex("read")
-                                val idIdx = it.getColumnIndex("_id")
-                                while (it.moveToNext()) {
-                                    messages.add(
-                                        mapOf(
-                                            "id" to if (idIdx >= 0) (it.getString(idIdx) ?: "") else "",
-                                            "sender" to if (addressIdx >= 0) (it.getString(addressIdx) ?: "") else "",
-                                            "body" to if (bodyIdx >= 0) (it.getString(bodyIdx) ?: "") else "",
-                                            "date" to if (dateIdx >= 0) it.getLong(dateIdx) else 0L,
-                                            "isRead" to (if (readIdx >= 0) it.getInt(readIdx) == 1 else false)
-                                        )
-                                    )
-                                }
-                            }
-                            if (messages.isEmpty()) {
-                                val notifs = InboxNotificationListenerService.getRecentSms()
-                                result.success(notifs)
-                            } else {
-                                result.success(messages)
-                            }
-                        } catch (e: Exception) {
-                            val fallback = InboxNotificationListenerService.getRecentSms()
-                            result.success(fallback)
-                        }
-                    }
-
-                    "getEmailNotifications" -> {
-                        result.success(InboxNotificationListenerService.getRecentEmails())
-                    }
-
-                    "isNotificationListenerEnabled" -> {
-                        val flat = Settings.Secure.getString(contentResolver, "enabled_notification_listeners")
-                        val enabled = flat != null && flat.contains(packageName)
-                        result.success(enabled)
-                    }
-
-                    "openNotificationListenerSettings" -> {
-                        val intent = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).apply {
                             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         }
                         startActivity(intent)
