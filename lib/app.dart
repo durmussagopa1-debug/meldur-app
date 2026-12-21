@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'services/confirmation_gate.dart';
+
 
 import 'screens/home/home_screen.dart';
 import 'screens/onboarding/onboarding_screen.dart';
@@ -26,6 +28,36 @@ class _PrivateAgentAppState extends State<PrivateAgentApp> {
   @override
   void initState() {
     super.initState();
+    ConfirmationGate.instance.registerPrompt(({required action, required details}) async {
+      final ctx = PrivateAgentApp.navigatorKey.currentContext;
+      if (ctx == null) return false;
+      final result = await showDialog<bool>(
+        context: ctx,
+        barrierDismissible: false,
+        builder: (dialogCtx) => AlertDialog(
+          backgroundColor: const Color(0xFF14161A),
+          title: Text(
+            action,
+            style: const TextStyle(color: Color(0xFFD4AF37)),
+          ),
+          content: Text(
+            details,
+            style: const TextStyle(color: Colors.white),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogCtx).pop(false),
+              child: const Text('İptal'),
+            ),
+            ElevatedButton(
+              onPressed: () => Navigator.of(dialogCtx).pop(true),
+              child: const Text('Onayla'),
+            ),
+          ],
+        ),
+      );
+      return result ?? false;
+    });
     _settings.addListener(_onSettingsChanged);
     ChargingTelemetryService.instance.showCinematicHud
         .addListener(_onChargingHudTriggered);
@@ -36,6 +68,7 @@ class _PrivateAgentAppState extends State<PrivateAgentApp> {
     ChargingTelemetryService.instance.showCinematicHud
         .removeListener(_onChargingHudTriggered);
     _settings.removeListener(_onSettingsChanged);
+    ConfirmationGate.instance.clearPrompt();
     super.dispose();
   }
 
