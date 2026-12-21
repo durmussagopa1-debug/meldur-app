@@ -63,7 +63,7 @@ class SettingsService extends ChangeNotifier {
     'openrouter': (
       label: 'OpenRouter',
       baseUrl: 'https://openrouter.ai/api/v1',
-      model: 'openai/gpt-4o-mini',
+      model: 'nvidia/nemotron-3.5-lightning:free',
     ),
     'nvidia': (
       label: 'NVIDIA NIM',

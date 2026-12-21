@@ -834,8 +834,8 @@ IMPORTANT: Always respond in natural, clear, concise Turkish (tr-TR) unless the 
           'AppleWebKit/537.36 (KHTML, like Gecko) '
           'Chrome/120.0.0.0 Mobile Safari/537.36',
       if (settings.provider == 'openrouter') ...{
-        'HTTP-Referer': 'https://privateagent.local',
-        'X-Title': 'JARVIS',
+        'HTTP-Referer': 'https://meldur.local',
+        'X-Title': 'Meldur AI',
       },
     };
 
@@ -1296,8 +1296,8 @@ The user is viewing an article or screen on their device and requested an execut
           'AppleWebKit/537.36 (KHTML, like Gecko) '
           'Chrome/120.0.0.0 Mobile Safari/537.36',
       if (settings.provider == 'openrouter') ...{
-        'HTTP-Referer': 'https://privateagent.local',
-        'X-Title': 'PrivateAgent',
+        'HTTP-Referer': 'https://meldur.local',
+        'X-Title': 'Meldur AI',
       },
     };
 
