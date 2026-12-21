@@ -12,7 +12,7 @@ import 'settings_service.dart';
 
 /// Ultra-realistic Neural Text-To-Speech powered by Microsoft Studio Neural voices.
 ///
-/// Produces broadcast-grade natural British human speech (Paul Bettany / Meldur AI (DURMUŞ) style)
+/// Produces broadcast-grade natural Turkish human speech (Meldur AI (DURMUŞ) style)
 /// with authentic breathing, cadence, and intonation.
 class EdgeTtsService {
   EdgeTtsService._();
@@ -505,7 +505,7 @@ class EdgeTtsService {
   /// Synthesizes [text] using Edge Neural TTS and writes the resulting MP3
   /// into the device cache directory. Returns the local [File].
   Future<File?> synthesize(String text, {String? voice}) async {
-    final selectedVoice = voice ?? SettingsService.instance.jarvisNeuralVoice;
+    const selectedVoice = 'tr-TR-EmelNeural';
 
     // Fast-path: Check disk cache
     final cacheDir = await getTemporaryDirectory();
